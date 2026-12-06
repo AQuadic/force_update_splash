@@ -11,7 +11,7 @@ Map<String, String> getLocalizedText(String languageCode) {
         "forcedBadge": "تحديث مطلوب",
         "optionalTitle": "إصدار جديد متاح",
         "optionalMessage":
-            "يمكنك التحديث الآن أو لاحقاً، والتطبيق سيكمل يعمل بشكل طبيعي.",
+            "يمكنك التحديث الآن أو لاحقاً، وسيستمر التطبيق في العمل بشكل طبيعي.",
         "forcedMessage":
             "هذا الإصدار لم يعد مدعوماً. حدّث التطبيق للمتابعة.",
         "whatsNew": "ما الجديد",

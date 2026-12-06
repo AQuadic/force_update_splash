@@ -77,7 +77,11 @@ class _UpdateSheetState extends State<UpdateSheet> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final isIOS = Platform.isIOS;
-    final accent = isIOS ? _appStoreBlue : _playStoreGreen;
+    final brand = isIOS ? _appStoreBlue : _playStoreGreen;
+    // The store colour is dark: lighten it for text on a dark surface.
+    final accent = theme.brightness == Brightness.dark
+        ? Color.lerp(brand, colors.onSurface, 0.45)!
+        : brand;
     final info = widget.info;
     final notes = info?.releaseNotes?.trim();
     final isRtl = widget.appLocale.languageCode == 'ar';
@@ -178,7 +182,7 @@ class _UpdateSheetState extends State<UpdateSheet> {
                   child: FilledButton.icon(
                     icon: const Icon(Icons.system_update_rounded),
                     style: FilledButton.styleFrom(
-                      backgroundColor: accent,
+                      backgroundColor: brand,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
