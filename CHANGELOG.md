@@ -1,3 +1,19 @@
+## 2.0.0
+
+**Breaking:** the package is built on `material_ui` (the replacement for the
+deprecated `package:flutter/material.dart`, Flutter 3.50+), and the host app
+must be too.
+
+* The update sheet and splash use `package:material_ui/material_ui.dart`
+  widgets, `Theme` and `ModalBottomSheetRoute`.
+* `ForceUpdateSplashScreen` throws `MaterialUiRequiredError` (exported) when
+  there is no material_ui `Theme` or `MaterialLocalizations` above it, i.e.
+  when the app's `MaterialApp` still comes from `flutter/material`. The check
+  runs before the store lookup starts.
+* Apps that have not migrated stay on `ref: v1.0.0` (or `ref: v0.0.3` for
+  Flutter older than 3.50.2).
+* Public API otherwise unchanged.
+
 ## 1.0.0
 
 **Major version:** now requires Flutter 3.50.2 (latest stable) / Dart 3.14.2 or

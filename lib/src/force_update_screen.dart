@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'material_ui_check.dart';
 import 'update_config.dart';
 import 'update_handler.dart';
 import 'update_sheet.dart';
@@ -42,16 +43,19 @@ class _ForceUpdateSplashScreenState extends State<ForceUpdateSplashScreen> {
   /// past the splash before the store answered.
   NavigatorState? _navigator;
 
-  @override
-  void initState() {
-    super.initState();
-    _initApp();
-  }
+  /// Whether the update check has started (it runs once).
+  bool _started = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // Fails loudly in apps whose MaterialApp still comes from flutter/material.
+    ensureMaterialUi(context);
     _navigator = Navigator.maybeOf(context, rootNavigator: true);
+    if (!_started) {
+      _started = true;
+      _initApp();
+    }
   }
 
   void _finishLoading() {

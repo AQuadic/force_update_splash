@@ -22,6 +22,20 @@ Android. On iOS the sheet shows the App Store icon and a blue accent.
 |:---:|:---:|:---:|
 | <img src="doc/screenshots/04-forced-en.png" width="240"> | <img src="doc/screenshots/05-forced-ar-dark.png" width="240"> | <img src="doc/screenshots/06-legacy-en.png" width="240"> |
 
+## Requirements
+
+- Flutter **3.50.2** or newer.
+- The app must be built on **`material_ui`**: its `MaterialApp` comes from
+  `package:material_ui/material_ui.dart`, not the deprecated
+  `package:flutter/material.dart`. Otherwise `ForceUpdateSplashScreen` throws
+  `MaterialUiRequiredError`.
+
+| Your app | Use |
+|---|---|
+| Flutter 3.50.2+, built on `material_ui` | `main` (2.x) |
+| Flutter 3.50.2+, still on `flutter/material` | `ref: v1.0.0` |
+| Flutter older than 3.50.2 | `ref: v0.0.3` |
+
 ## Installation
 
 Add the following to your `pubspec.yaml` file:
