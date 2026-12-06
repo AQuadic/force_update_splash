@@ -7,6 +7,20 @@ A Flutter package to enforce app updates by displaying a splash screen and a mod
 - Displays a splash screen while checking for updates.
 - Shows a modal bottom sheet if an update is required.
 - Supports multiple languages for the update prompt.
+- Optional updates with "Later", a minimum supported version, and a "What's new" section (opt-in via `updateConfig`).
+- Follows the app theme (light / dark) and RTL languages.
+
+## Screenshots
+
+Android. On iOS the sheet shows the App Store icon and a blue accent.
+
+| Optional update | Optional update (dark) | Optional update (Arabic) |
+|:---:|:---:|:---:|
+| <img src="doc/screenshots/01-optional-en.png" width="240"> | <img src="doc/screenshots/02-optional-en-dark.png" width="240"> | <img src="doc/screenshots/03-optional-ar.png" width="240"> |
+
+| Required update | Required update (Arabic, dark) | Without `updateConfig` (original behaviour) |
+|:---:|:---:|:---:|
+| <img src="doc/screenshots/04-forced-en.png" width="240"> | <img src="doc/screenshots/05-forced-ar-dark.png" width="240"> | <img src="doc/screenshots/06-legacy-en.png" width="240"> |
 
 ## Installation
 
