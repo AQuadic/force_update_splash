@@ -1,4 +1,8 @@
-## 0.1.0
+## 1.0.0
+
+**Major version:** now requires Flutter 3.50.2 (latest stable) / Dart 3.14.2 or
+newer. The public API stays backward compatible: apps that don't pass
+`updateConfig` behave as before.
 
 * Optional updates, opt-in through the new `updateConfig` parameter
   (`UpdateConfig`). Without it every newer version is still forced, as before.
