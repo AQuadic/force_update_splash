@@ -1,11 +1,11 @@
 name: force_update_splash
-description: "A new Flutter project."
-version: 0.0.3+003
+description: "Splash screen that checks the store for a newer version and asks for a forced or optional update."
+version: 1.0.0+100
 homepage:
 
 environment:
-  sdk: ^3.8.0
-  flutter: ">=3.0.0"
+  sdk: ^3.14.2
+  flutter: ">=3.50.2"
 
 dependencies:
   flutter:
@@ -13,6 +13,7 @@ dependencies:
   url_launcher: ^6.3.2
   package_info_plus: ^10.2.1
   http: ^1.6.0
+  shared_preferences: ^2.5.3
 
 dev_dependencies:
   flutter_test:
