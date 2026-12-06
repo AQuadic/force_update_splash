@@ -18,7 +18,7 @@ class ForceUpdateSplashScreen extends StatefulWidget {
   /// newer store version forces an update.
   final UpdateConfig? updateConfig;
 
-  ForceUpdateSplashScreen({
+  const ForceUpdateSplashScreen({
     super.key,
     required this.splashScreen,
     this.nextScreen,
@@ -29,7 +29,7 @@ class ForceUpdateSplashScreen extends StatefulWidget {
   });
 
   @override
-  _ForceUpdateSplashScreenState createState() =>
+  State<ForceUpdateSplashScreen> createState() =>
       _ForceUpdateSplashScreenState();
 }
 

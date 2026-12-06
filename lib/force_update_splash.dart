@@ -1,4 +1,4 @@
-library force_update_splash;
+library;
 
 export 'src/force_update_screen.dart';
 export 'src/update_config.dart';
