@@ -41,6 +41,8 @@ class _ForceUpdateSplashScreenState extends State<ForceUpdateSplashScreen> {
       if (widget.fetchData != null) await widget.fetchData!;
       String currentVersion = await _getCurrentVersion();
       String? latestVersion = await getLatestVersion();
+      // The app may have taken the splash away meanwhile (an offline screen).
+      if (!mounted) return;
       if (isUpdateRequired(currentVersion, latestVersion ?? '')) {
         setState(() {
           _showUpdateSheet = true;
@@ -51,6 +53,7 @@ class _ForceUpdateSplashScreenState extends State<ForceUpdateSplashScreen> {
       }
     } catch (e) {
       debugPrint("Error initializing app: $e");
+      if (!mounted) return;
       setState(() => _loading = false);
     }
   }
@@ -61,6 +64,7 @@ class _ForceUpdateSplashScreenState extends State<ForceUpdateSplashScreen> {
   }
 
   void _showUpdateDialog() {
+    if (!mounted) return;
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
